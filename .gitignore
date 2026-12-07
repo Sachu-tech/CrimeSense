@@ -1,0 +1,61 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Database files and backups
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+
+# Uploaded complaint evidence and personal information
+backend/evidence/
+evidence/
+uploads/
+
+# Large AI model files
+models/
+*.onnx
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.h5
+*.ckpt
+
+# Training outputs
+runs/
+checkpoints/
+outputs/
+
+# Logs
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary files and archives
+*.tmp
+*.bak
+*.zip
+EOF
+# Training datasets
+/zip files/
+
+# Evidence and private uploads
+backend/evidence/

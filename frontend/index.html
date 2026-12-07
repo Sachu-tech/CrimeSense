@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CrimeSense — Complaint Filing</title>
+
+    <meta name="theme-color" content="#0B1D33">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        (function () {
+            var themes = ["navy", "sepia", "watch", "daybreak", "amber"];
+            var theme = themes[Math.floor(Math.random() * themes.length)];
+
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- ============ RAIL ============ -->
+    <aside class="rail">
+
+        <div class="rail-top">
+
+            <div class="badge-seal" aria-hidden="true">
+
+                <svg viewBox="0 0 64 64" fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <path
+                        d="M32 4 L56 14 V30 C56 45 46 55 32 60 C18 55 8 45 8 30 V14 Z"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        fill="none"
+                    />
+
+                    <path
+                        d="M22 32 L29 39 L43 24"
+                        stroke="currentColor"
+                        stroke-width="4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+
+                </svg>
+
+            </div>
+
+            <div class="rail-title">
+
+                <span class="rail-kicker">
+                    CrimeSense
+                </span>
+
+                <span class="rail-sub">
+                    Complaint Intake Desk
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Steps -->
+        <ol class="stepper" id="stepper">
+
+            <li class="step" data-step="reporter">
+                <span class="step-dot">1</span>
+                <span class="step-label">Reporter</span>
+            </li>
+
+            <li class="step" data-step="incident">
+                <span class="step-dot">2</span>
+                <span class="step-label">Incident</span>
+            </li>
+
+            <li class="step" data-step="complaint">
+                <span class="step-dot">3</span>
+                <span class="step-label">Narrative</span>
+            </li>
+
+            <li class="step" data-step="analyze">
+                <span class="step-dot">4</span>
+                <span class="step-label">AI Review</span>
+            </li>
+
+            <li class="step" data-step="file">
+                <span class="step-dot">5</span>
+                <span class="step-label">File Report</span>
+            </li>
+
+        </ol>
+
+
+        <div class="rail-desk" id="deskLabel">
+
+            <span class="desk-name">—</span>
+
+            <span class="desk-tagline">—</span>
+
+        </div>
+
+
+        <p class="rail-note">
+
+            Fields marked <em>optional</em> can be left blank
+            if you'd rather report anonymously.
+
+        </p>
+
+    </aside>
+
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="dossier">
+
+
+        <!-- Header -->
+        <header class="dossier-head">
+
+            <div>
+
+                <h1>File a Complaint</h1>
+
+                <p class="subtitle">
+
+                    Describe what happened — CrimeSense reads it,
+                    suggests a category and priority, and you confirm
+                    before anything is filed.
+
+                </p>
+
+            </div>
+
+
+            <div class="case-tag" id="caseTag">
+                DRAFT
+            </div>
+
+        </header>
+
+
+        <!-- ===================================== -->
+        <!-- COMPLAINT FORM -->
+        <!-- ===================================== -->
+
+        <form id="complaintForm" novalidate>
+
+
+            <!-- Section 1 -->
+            <section class="field-group" data-section="reporter">
+
+                <h2 class="section-title">
+
+                    <span>01</span>
+
+                    Reporter details
+
+                </h2>
+
+
+                <div class="field-row">
+
+
+                    <div class="field">
+
+                        <label for="name">
+
+                            Name <em>optional</em>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter your name"
+                            autocomplete="name"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="phone">
+
+                            Phone <em>optional</em>
+
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter your phone number"
+                            autocomplete="tel"
+                        >
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Section 2 -->
+            <section class="field-group" data-section="incident">
+
+                <h2 class="section-title">
+
+                    <span>02</span>
+
+                    Incident details
+
+                </h2>
+
+
+                <div class="field-row">
+
+
+                    <div class="field">
+
+                        <label for="incident_date">
+                            Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="incident_date"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="incident_time">
+                            Time
+                        </label>
+
+                        <input
+                            type="time"
+                            id="incident_time"
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="location">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Street, landmark, or area"
+                    >
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- Section 3 -->
+            <section class="field-group" data-section="complaint">
+
+                <h2 class="section-title">
+
+                    <span>03</span>
+
+                    What happened
+
+                </h2>
+
+
+                <div class="field">
+
+                    <label for="complaint">
+                        Complaint
+                    </label>
+
+
+                    <textarea
+                        id="complaint"
+                        rows="7"
+                        placeholder="Describe what happened, in as much detail as you can — who, what, when, and where."
+                        required
+                    ></textarea>
+
+
+                    <span
+                        class="char-count"
+                        id="charCount"
+                    >
+                        0 characters
+                    </span>
+
+                </div>
+
+
+                <!-- Photo / Evidence -->
+                <div class="field" id="evidenceSection">
+                    <label for="evidence">
+                        Photo / Evidence <em>optional</em>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="evidence"
+                        accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+                    >
+
+                    <p class="evidence-help" style="font-size:13px;margin-top:8px;">
+                        Upload one JPG or PNG image. Maximum size: 5 MB.
+                    </p>
+
+                    <div id="evidencePreview" style="display:none;margin-top:15px;">
+                        <img
+                            id="evidencePreviewImage"
+                            alt="Selected evidence preview"
+                            style="display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:10px;border:1px solid #ccc;margin-bottom:10px;"
+                        >
+                        <p id="evidenceFileName" style="overflow-wrap:anywhere;"></p>
+                        <button type="button" id="removeEvidenceBtn" class="btn">
+                            Remove Photo
+                        </button>
+                    </div>
+
+                    <p id="evidenceError" style="display:none;color:#dc2626;margin-top:10px;" role="alert"></p>
+                </div>
+
+            </section>
+
+
+
+            <!-- Section 4 -->
+            <section class="field-group" data-section="analyze">
+
+                <h2 class="section-title">
+
+                    <span>04</span>
+
+                    AI-assisted review
+
+                </h2>
+
+
+                <p class="section-hint">
+
+                    Run the analysis, then check — and change,
+                    if needed — the category before you file.
+
+                </p>
+
+
+                <div class="field">
+
+                    <label for="category">
+                        Crime category
+                    </label>
+
+
+                    <select id="category" disabled>
+
+                        <option value="">
+                            Select category
+                        </option>
+
+                        <option>Attempt to Murder</option>
+                        <option>Murder</option>
+                        <option>Terrorism-Related Activity</option>
+                        <option>Assault</option>
+                        <option>Domestic Violence</option>
+                        <option>Kidnapping</option>
+                        <option>Human Trafficking</option>
+                        <option>Rioting</option>
+                        <option>Arson</option>
+                        <option>Hit and Run</option>
+                        <option>Money Laundering</option>
+                        <option>Smuggling</option>
+                        <option>Corruption & Bribery</option>
+                        <option>Missing Person</option>
+                        <option>Robbery</option>
+                        <option>Vehicle Theft</option>
+                        <option>Identity Theft & Impersonation</option>
+                        <option>Forgery & Counterfeiting</option>
+                        <option>Extortion & Blackmail</option>
+                        <option>Illegal Weapon Possession</option>
+                        <option>Drug-Related Offence</option>
+                        <option>Wildlife Crime</option>
+                        <option>Theft</option>
+                        <option>Stalking</option>
+                        <option>Public Safety Threat</option>
+                        <option>Sexual Harassment</option>
+                        <option>Fraud & Cheating</option>
+                        <option>Cyber Crime</option>
+                        <option>Stray Animal</option>
+                        <option>Chain Snatching</option>
+                        <option>Other Crime</option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    class="field"
+                    id="otherCrimeDiv"
+                >
+
+                    <label for="other_crime">
+                        Specify the crime
+                    </label>
+
+                    <input
+                        type="text"
+                        id="other_crime"
+                        placeholder="Enter the crime type"
+                    >
+
+                </div>
+
+
+                <div
+                    class="priority-chip"
+                    id="priorityChip"
+                    hidden
+                >
+
+                    <span class="chip-label">
+                        Priority
+                    </span>
+
+                    <span
+                        class="chip-value"
+                        id="priorityValue"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+
+                <input type="hidden" id="priority">
+
+                <input type="hidden" id="summary">
+
+
+                <!-- Analyze Button -->
+
+                <button
+                    type="button"
+                    id="analyzeBtn"
+                    class="btn btn-analyze"
+                >
+
+                    <span
+                        class="btn-icon"
+                        aria-hidden="true"
+                    >
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                        >
+
+                            <circle
+                                cx="11"
+                                cy="11"
+                                r="7"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            />
+
+                            <path
+                                d="M21 21l-4.35-4.35"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                            />
+
+                        </svg>
+
+                    </span>
+
+
+                    <span class="btn-label">
+                        Analyze complaint
+                    </span>
+
+                </button>
+
+            </section>
+
+
+
+            <!-- Submit Button -->
+
+            <button
+                type="submit"
+                id="submitBtn"
+                class="btn btn-submit"
+                disabled
+            >
+
+                <span
+                    class="btn-icon"
+                    aria-hidden="true"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                    >
+
+                        <path
+                            d="M4 12L11 19L20 6"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+
+                    </svg>
+
+                </span>
+
+
+                <span class="btn-label">
+                    File complaint
+                </span>
+
+            </button>
+
+
+        </form>
+
+
+        <!-- ===================================== -->
+        <!-- SUBMISSION RESULT -->
+        <!-- ===================================== -->
+
+        <div
+            id="result"
+            aria-live="polite"
+        ></div>
+
+
+
+        <!-- ===================================== -->
+        <!-- TRACK COMPLAINT -->
+        <!-- ===================================== -->
+
+        <section class="field-group track-section">
+
+            <h2 class="section-title">
+
+                <span>06</span>
+
+                Track your complaint
+
+            </h2>
+
+
+            <p class="section-hint">
+
+                Enter your Complaint ID to check the latest
+                status of your submitted complaint.
+
+            </p>
+
+
+            <div class="field">
+
+                <label for="trackComplaintId">
+                    Complaint ID
+                </label>
+
+
+                <input
+                    type="text"
+                    id="trackComplaintId"
+                    placeholder="Example: CR153907"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <button
+                type="button"
+                id="trackBtn"
+                class="btn btn-analyze"
+            >
+
+                <span class="btn-label">
+                    Track Complaint
+                </span>
+
+            </button>
+
+
+            <!-- Tracking Result -->
+
+            <div
+                id="trackingResult"
+                aria-live="polite"
+            ></div>
+
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
